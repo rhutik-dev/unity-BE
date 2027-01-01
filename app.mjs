@@ -1,6 +1,7 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import express from "express";
+import sharp from "sharp";
 import { buildSchema, execute, parse, validate } from "graphql";
 import { COLORS, products } from "./data/catalog.mjs";
 import { renderImage } from "./lib/art.mjs";
@@ -41,9 +42,13 @@ app.get("/media/:slug/:color/:view/:file", async (req, res) => {
 	const wanted = Number(/^(\d+)\.webp$/.exec(file)?.[1]);
 	if (!product || !wanted || !["main", "detail"].includes(view)) return res.sendStatus(404);
 	const size = IMAGE_SIZES.find((s) => s >= wanted) ?? IMAGE_SIZES.at(-1);
-	const image = await renderImage(product.art, COLORS[color][1], view, size);
+	// Pictures are pre-rendered (pnpm images) because servers often have no fonts for the labels.
+	const ready = join(import.meta.dirname, "images", `${slug}-${color}-${view}.webp`);
+	const image = existsSync(ready)
+		? await sharp(ready).resize(size, size).webp({ quality: 86 }).toBuffer()
+		: await renderImage(product.art, COLORS[color][1], view, size);
 	if (!image) return res.sendStatus(404);
-	res.type("webp").set("Cache-Control", "public, max-age=3600").send(image);
+	res.type("webp").set("Cache-Control", "public, max-age=3600, s-maxage=2592000").send(image);
 });
 
 app.post("/graphql/", express.json({ limit: "1mb" }), async (req, res) => {
