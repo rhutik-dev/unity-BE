@@ -72,12 +72,14 @@ export const faqs = [
 	{ q: "How do I find my order?", match: /track|(my|find|where).*order|order status/, a: "If you have an account, sign in and open Orders. If you checked out as a guest, use the order number shown on your confirmation page." },
 	{ q: "Which sizes do you have?", match: /\bsizes?\b|sizing/, a: "Clothing comes in S, M, L and XL. Shoes come in EU sizes 39 to 44. Each product page shows which sizes are in stock." },
 	{ q: "Do you have anything on sale?", match: /\bsale\b|discount|offer/, a: `Yes. On sale now: ${products.filter((p) => p.was).map((p) => `${p.name} at $${p.price} (was $${p.was})`).join(", ")}.`, products: products.filter((p) => p.was).map((p) => p.slug) },
+	{ q: "Who do I contact for support?", match: /contact|support|help ?desk|speak to|complain/, a: "Rhutik Chaudhari is the contact for Unity support." },
 	{ q: "What if an item is out of stock?", match: /out of stock|sold out|restock/, a: "Out-of-stock items are marked on the product page and cannot be ordered. Ask the shopping assistant for something similar that is available." },
 ];
 
 export const pages = [
 	{ slug: "faq", title: "Frequently asked questions", blocks: ["Quick answers about delivery, returns, payment and orders.", ...faqs.flatMap(({ q, a }) => [{ heading: q }, a])] },
 	{ slug: "about", title: "About Unity", blocks: ["Unity is a demo store. It sells a small range of everyday goods for wearing, carrying and living with.", "Every product, price and order here is sample data served by the project's own Express backend."] },
+	{ slug: "contact", title: "Contact and support", blocks: ["Questions about a product, an order or this store?", { heading: "Support contact" }, "Rhutik Chaudhari", { heading: "Quick answers" }, "Delivery, returns, payment and orders are covered in our FAQs. You can also use Ask Unity, the chat button on every shop page."] },
 	{ slug: "shipping-returns", title: "Shipping and returns", blocks: ["Standard shipping is free on orders of $75 or more.", "Returns are accepted within 30 days.", "This is a demo store, so nothing is actually shipped."] },
 	{ slug: "privacy", title: "Privacy policy", blocks: ["This demo keeps carts, accounts and orders in a file on the server it runs on. Payments are not real, so no card details are collected.", "Messages you type to the shopping assistant are sent to Groq, an AI provider, to write the answer. Please do not include personal details.", "Replace this text with your own policy before going live."] },
 	{ slug: "terms", title: "Terms of service", blocks: ["This is a demo store. Orders are not fulfilled and payments are not real.", "Replace this text with your own terms before going live."] },
@@ -92,7 +94,7 @@ export const menus = {
 	footer: [
 		{ name: "Shop", children: [...categories.map((c) => ({ category: c.slug }))] },
 		{ name: "Collections", children: collections.map((c) => ({ collection: c.slug })) },
-		{ name: "Unity", children: [{ page: "about" }, { page: "shipping-returns" }, { page: "faq" }] },
+		{ name: "Unity", children: [{ page: "about" }, { page: "shipping-returns" }, { page: "faq" }, { page: "contact" }] },
 	],
 };
 
