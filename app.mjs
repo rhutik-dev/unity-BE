@@ -48,7 +48,7 @@ app.get("/media/:slug/:color/:view/:file", async (req, res) => {
 		? await sharp(ready).resize(size, size).webp({ quality: 86 }).toBuffer()
 		: await renderImage(product.art, COLORS[color][1], view, size);
 	if (!image) return res.sendStatus(404);
-	res.type("webp").set("Cache-Control", "public, max-age=3600, s-maxage=2592000").send(image);
+	res.type("webp").set("Cache-Control", "public, max-age=86400, s-maxage=2592000, stale-while-revalidate=604800").send(image);
 });
 
 app.post("/graphql/", express.json({ limit: "1mb" }), async (req, res) => {
