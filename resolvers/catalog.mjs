@@ -6,7 +6,11 @@ const publicUrl = () => new URL(process.env.NEXT_PUBLIC_SALEOR_API_URL).origin;
 const editorJs = (...texts) =>
 	JSON.stringify({
 		time: 0,
-		blocks: texts.map((text, i) => ({ id: `b${i}`, type: "paragraph", data: { text } })),
+		blocks: texts.map((text, i) =>
+			text.heading
+				? { id: `b${i}`, type: "header", data: { text: text.heading, level: 2 } }
+				: { id: `b${i}`, type: "paragraph", data: { text } },
+		),
 		version: "2.24.3",
 	});
 const slugify = (value) => value.toLowerCase().replace(/\s+/g, "-");

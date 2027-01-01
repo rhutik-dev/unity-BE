@@ -58,7 +58,25 @@ export const collections = [
 	{ slug: "new-in", name: "New in", description: "The latest additions to the shop.", products: ["portable-speaker", "trail-runner", "linen-notebook", "field-jacket", "round-sunglasses", "insulated-bottle"] },
 ];
 
+/**
+ * Questions and answers for the FAQ page and the shopping assistant. Keep them true: delivery
+ * prices and times come from resolvers/checkout.mjs. `match` is used when the AI is unavailable.
+ */
+export const faqs = [
+	{ q: "How long does delivery take?", match: /deliver|shipping time|how long|arrive/, a: "Within the US, standard delivery takes 3 to 5 days and express takes 1 to 2 days. International standard takes 7 to 14 days and international express takes 2 to 5 days." },
+	{ q: "How much does shipping cost?", match: /shipping|postage/, a: "Standard shipping is free on orders of $75 or more. Below that it is $5.99 in the US and $12.99 internationally. Express is $14.99 in the US and $34.99 internationally." },
+	{ q: "Which countries do you ship to?", match: /countr|international|abroad|ship to/, a: "We ship to 20 countries: the US, Canada, the UK, Ireland, Australia, New Zealand, India, Germany, France, Spain, Italy, the Netherlands, Poland, Sweden, Finland, Norway, Japan, South Korea, Singapore and the UAE." },
+	{ q: "What is your return policy?", match: /return|refund|exchange/, a: "Returns are accepted within 30 days." },
+	{ q: "How can I pay?", match: /\bpay|payment|credit card|debit|\bcod\b/, a: "This is a demo store, so payment is simulated. Checkout shows the payment as successful, but no card details are needed and nothing is charged." },
+	{ q: "Do I need an account to order?", match: /account|guest|sign up|register/, a: "No, you can check out as a guest. With an account you can also see your past orders in one place." },
+	{ q: "How do I find my order?", match: /track|(my|find|where).*order|order status/, a: "If you have an account, sign in and open Orders. If you checked out as a guest, use the order number shown on your confirmation page." },
+	{ q: "Which sizes do you have?", match: /\bsizes?\b|sizing/, a: "Clothing comes in S, M, L and XL. Shoes come in EU sizes 39 to 44. Each product page shows which sizes are in stock." },
+	{ q: "Do you have anything on sale?", match: /\bsale\b|discount|offer/, a: `Yes. On sale now: ${products.filter((p) => p.was).map((p) => `${p.name} at $${p.price} (was $${p.was})`).join(", ")}.`, products: products.filter((p) => p.was).map((p) => p.slug) },
+	{ q: "What if an item is out of stock?", match: /out of stock|sold out|restock/, a: "Out-of-stock items are marked on the product page and cannot be ordered. Ask the shopping assistant for something similar that is available." },
+];
+
 export const pages = [
+	{ slug: "faq", title: "Frequently asked questions", blocks: ["Quick answers about delivery, returns, payment and orders.", ...faqs.flatMap(({ q, a }) => [{ heading: q }, a])] },
 	{ slug: "about", title: "About Unity", blocks: ["Unity is a demo store. It sells a small range of everyday goods for wearing, carrying and living with.", "Every product, price and order here is sample data served by the project's own Express backend."] },
 	{ slug: "shipping-returns", title: "Shipping and returns", blocks: ["Standard shipping is free on orders of $75 or more.", "Returns are accepted within 30 days.", "This is a demo store, so nothing is actually shipped."] },
 	{ slug: "privacy", title: "Privacy policy", blocks: ["This demo keeps carts, accounts and orders in a file on the server it runs on. Payments are not real, so no card details are collected.", "Messages you type to the shopping assistant are sent to Groq, an AI provider, to write the answer. Please do not include personal details.", "Replace this text with your own policy before going live."] },
@@ -74,7 +92,7 @@ export const menus = {
 	footer: [
 		{ name: "Shop", children: [...categories.map((c) => ({ category: c.slug }))] },
 		{ name: "Collections", children: collections.map((c) => ({ collection: c.slug })) },
-		{ name: "Unity", children: [{ page: "about" }, { page: "shipping-returns" }] },
+		{ name: "Unity", children: [{ page: "about" }, { page: "shipping-returns" }, { page: "faq" }] },
 	],
 };
 
