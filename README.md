@@ -13,6 +13,7 @@ Needs Node 24. Runs on http://localhost:4000 (`/graphql/`, `/media/...`, `/healt
 
 - `data/catalog.mjs`: products, categories, collections, menus, pages
 - `resolvers/`: catalogue, cart and checkout, accounts
+- `lib/assistant.mjs`: shopping assistant (`POST /assistant`), using Groq with `GROQ_API_KEY`
 - `lib/store.mjs`: saves carts, accounts and orders to `.data/store.json`
 
 After changing a product or colour, run `pnpm images` to redraw the pictures in `images/`.

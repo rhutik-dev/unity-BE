@@ -61,7 +61,7 @@ export const collections = [
 export const pages = [
 	{ slug: "about", title: "About Unity", blocks: ["Unity is a demo store. It sells a small range of everyday goods for wearing, carrying and living with.", "Every product, price and order here is sample data served by the project's own Express backend."] },
 	{ slug: "shipping-returns", title: "Shipping and returns", blocks: ["Standard shipping is free on orders of $75 or more.", "Returns are accepted within 30 days.", "This is a demo store, so nothing is actually shipped."] },
-	{ slug: "privacy", title: "Privacy policy", blocks: ["This demo keeps carts, accounts and orders in a file on the server it runs on. Nothing is sent to a third party.", "Replace this text with your own policy before going live."] },
+	{ slug: "privacy", title: "Privacy policy", blocks: ["This demo keeps carts, accounts and orders in a file on the server it runs on. Payments are not real, so no card details are collected.", "Messages you type to the shopping assistant are sent to Groq, an AI provider, to write the answer. Please do not include personal details.", "Replace this text with your own policy before going live."] },
 	{ slug: "terms", title: "Terms of service", blocks: ["This is a demo store. Orders are not fulfilled and payments are not real.", "Replace this text with your own terms before going live."] },
 ];
 

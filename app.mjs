@@ -5,6 +5,7 @@ import sharp from "sharp";
 import { buildSchema, execute, parse, validate } from "graphql";
 import { COLORS, products } from "./data/catalog.mjs";
 import { renderImage } from "./lib/art.mjs";
+import { assistantHandler } from "./lib/assistant.mjs";
 import { verifyToken } from "./lib/auth.mjs";
 import { accountMutations, accountQueries } from "./resolvers/account.mjs";
 import { catalogQueries } from "./resolvers/catalog.mjs";
@@ -50,6 +51,8 @@ app.get("/media/:slug/:color/:view/:file", async (req, res) => {
 	if (!image) return res.sendStatus(404);
 	res.type("webp").set("Cache-Control", "public, max-age=86400, s-maxage=2592000, stale-while-revalidate=604800").send(image);
 });
+
+app.post("/assistant", express.json({ limit: "20kb" }), assistantHandler);
 
 app.post("/graphql/", express.json({ limit: "1mb" }), async (req, res) => {
 	const { query, variables, operationName } = req.body ?? {};
